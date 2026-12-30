@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AbastoRisk Chile · Stress test de abastecimiento</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="rail"><div class="mark">A<span>R</span></div><div class="rail-rule"></div><div class="rail-label">LAB</div><div class="rail-foot">CL</div></aside>
+  <main>
+    <header><div class="brand">ABASTORISK <span>CHILE</span></div><div class="header-right"><span class="live-dot"></span> SNAPSHOT ODEPA · 29 DIC 2026 <span class="language">ES / EN</span></div></header>
+    <section class="hero">
+      <div><div class="eyebrow">RESILIENCIA DE ABASTECIMIENTO <span> / 01</span></div><h1>¿Qué tan concentrada<br>está la importación?</h1><p>Una lente cuantitativa sobre origen, exposición y pérdida hipotética.<br><b>Importaciones solamente. No representa consumo nacional.</b></p></div>
+      <div class="hero-stamp"><div class="stamp-glyph">◉</div><div>FOOD<br>TRADE<br>STRESS TEST</div><small>v1.0 · DATA PINNED</small></div>
+    </section>
+    <section class="controls panel">
+      <div class="control-title"><span class="tiny-icon">⌘</span> PARÁMETROS DEL ESCENARIO</div>
+      <label>PRODUCTO <select id="product"><option value="080440">Palta · fresca o seca</option></select></label>
+      <label>PERÍODO <select id="period"><option value="2026">2026 · ene–nov</option><option value="2025">2025 · ene–nov (base histórica)</option></select></label>
+      <label class="range-label">PÉRDIDA DE ORIGEN LÍDER <span id="loss-label">10%</span><input id="loss" type="range" min="0" max="100" value="10"></label>
+      <button id="run">ACTUALIZAR <span>↗</span></button>
+    </section>
+    <div class="section-head"><div><span class="section-no">01</span> INDICADORES CLAVE</div><span id="scope">—</span></div>
+    <section class="metrics">
+      <article class="metric panel"><div class="metric-top">ORIGEN PRINCIPAL <span>↗</span></div><div class="metric-value" id="leader">—</div><div class="metric-foot"><strong id="share">—</strong><span>de volumen importado</span></div><div class="mini-bar"><i id="bar"></i></div></article>
+      <article class="metric panel"><div class="metric-top">CONCENTRACIÓN HHI <span>VOL.</span></div><div class="metric-value"><span id="hhi">—</span><small>/10.000</small></div><div class="metric-foot"><span id="hhi-note">Índice Herfindahl–Hirschman</span></div><div class="hhi-scale"><i></i><i></i><i></i><i></i><b id="hhi-marker"></b></div></article>
+      <article class="metric panel"><div class="metric-top">VOLUMEN OBSERVADO <span>ENE–NOV</span></div><div class="metric-value" id="volume">—</div><div class="metric-foot"><span>toneladas netas · CSV ODEPA</span></div><div class="metric-accent">▰ ▰ ▰ ▰ ▰ ▱ ▱ ▱</div></article>
+      <article class="metric panel"><div class="metric-top">VALOR ADUANERO <span>CIF</span></div><div class="metric-value" id="cif">—</div><div class="metric-foot"><span>USD CIF · no precio minorista</span></div><div class="metric-accent">▰ ▰ ▰ ▱ ▱ ▱ ▱ ▱</div></article>
+    </section>
+    <section class="analysis-grid">
+      <article class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">EXPOSICIÓN POR ORIGEN</div><h2>Mix de importación</h2></div><div class="segmented"><button class="active" data-mode="volume">VOLUMEN</button><button data-mode="cif">CIF</button></div></div><div id="origin-chart" class="origin-chart"></div><div class="chart-legend"><span><i class="legend-lead"></i>Origen dominante</span><span><i></i>Otros orígenes</span></div></article>
+      <article class="panel stress-panel"><div class="panel-head"><div><div class="eyebrow">ESCENARIO CONTRAFACTUAL</div><h2>Si Perú se interrumpe</h2></div><div class="stress-tag">HIPOTÉTICO</div></div><div class="stress-number"><strong id="lost">—</strong><span>t<br>menos</span></div><div class="waterfall"><div class="water-label"><span>BASE OBSERVADA</span><b id="base-volume">—</b></div><div class="water-track"><i id="base-track"></i><i id="loss-track"></i></div><div class="water-label"><span>TRAS LA PÉRDIDA</span><b id="remaining">—</b></div></div><p class="stress-explain">Se quita la fracción seleccionada del volumen registrado del principal origen. No se reasigna a otros países ni se estima disponibilidad.</p></article>
+    </section>
+    <section class="lower-grid">
+      <article class="panel table-panel"><div class="panel-head"><div><div class="eyebrow">PAÍSES DE ORIGEN</div><h2>Participación dual</h2></div><span class="data-chip">▦ CSV AGREGADO</span></div><div class="table-wrap"><table><thead><tr><th>ORIGEN</th><th>VOLUMEN</th><th>% VOL.</th><th>% CIF</th><th>PERFIL</th></tr></thead><tbody id="origin-table"></tbody></table></div></article>
+      <article class="panel notes-panel"><div class="panel-head"><div><div class="eyebrow">LECTURA RESPONSABLE</div><h2>Alcance y fuentes</h2></div><span class="note-icon">↗</span></div><ul><li>El 99% de ODEPA está redondeado. Este CSV recalculado da <b id="exact-note">—</b> por volumen.</li><li>Incluye códigos <code>080440*</code>, solo unidad homogénea “Kilo neto”, ene–nov.</li><li>La base 2025 es una composición histórica observada, no forecast ni capacidad sustituta.</li><li>Importaciones ≠ consumo nacional: no incluye producción, inventario ni flujos informales.</li></ul><a href="https://www.odepa.gob.cl/publicaciones/boletines/boletin-de-fruta-diciembre-2026" target="_blank" rel="noreferrer">Boletín de fruta ODEPA ↗</a><a href="/sources" target="_blank">Snapshot, hashes y atribución ↗</a></article>
+    </section>
+    <footer><span>ABASTORISK CHILE <i>·</i> CÁLCULOS REPRODUCIBLES SOBRE DATOS ODEPA</span><span>NO FORECAST <i>·</i> CÓDIGO MIT / DATOS CC-BY <i>·</i> <a href="https://datos.odepa.gob.cl/dataset/comercio-exterior/resource/c2211d9e-4c8e-4ef4-84d5-87039c515584">FUENTE ORIGINAL ↗</a></span></footer>
+  </main><script src="/app.js"></script>
+</body></html>
